@@ -1,86 +1,66 @@
-//ლექცია 3:
-//ამოცანა 1: ლუწი რიცხვების ჯამი
-
-function sumEvenNumbers(n) {
-  let result = 0;
-  for (let i = 1; i <= n; i++) {
-    if (i % 2 === 0) {
-      result += i;
-    }
-  }
-  return result;
-}
-sumEvenNumbers(10);
-
-//ამოცანა 2: მასივში მაქსიმალური რიცხვის პოვნა
-const findMax = function (numsArray) {
-  let max = numsArray[0];
-
-  for (const el of numsArray) {
-    if (el > max) {
-      max = el;
-    }
-  }
-
-  return max;
-};
-
-findMax([14, 89, 23, 95, 42]);
-
-//ამოცანა 3: სიტყვის შებრუნება
-const reverseText = (str) => {
-  return str.split("").reverse().join("");
-};
-
-reverseText("JavaScript");
-
-//ამოცანა 4: სტუდენტების სტატუსის გენერატორი
-const students = [
-  { name: "ნინო", points: 92 },
-  { name: "ლიკა", points: 58 },
-  { name: "მარიამი", points: 75 },
-  { name: "თეონა", points: 45 },
+const products = [
+  {
+    id: 1,
+    name: "Laptop Pro",
+    price: 2800,
+    category: "electronics",
+    inStock: true,
+  },
+  {
+    id: 2,
+    name: "Wireless Mouse",
+    price: 75,
+    category: "electronics",
+    inStock: true,
+  },
+  { id: 3, name: "Coffee Maker", price: 190, category: "home", inStock: false },
+  { id: 4, name: "Desk Lamp", price: 120, category: "home", inStock: true },
+  {
+    id: 5,
+    name: "Mechanical Keyboard",
+    price: 240,
+    category: "electronics",
+    inStock: true,
+  },
 ];
 
-const getPassingStudents = (list) => {
-  const resultArr = [];
-  for (const el of list) {
-    if (el.points >= 70) {
-      resultArr.push(el.name);
-    }
-  }
+//ამოცანა 1: სტრიქონების ფორმატირება (map)
+products.map((el) => {
+  const result = `${el.name} - ${el.price}₾`;
+  console.log(result);
+  return result;
+});
 
-  return resultArr;
-};
+//ამოცანა 2: მარაგში არსებული "home" კატეგორიის პროდუქტები (filter)
+const filteredProducts = products.filter((el) => {
+  return el.category === "home" && el.inStock;
+});
 
-getPassingStudents(students);
+console.log(filteredProducts);
 
-//ამოცანა 5: გამრავლების ტაბულა
-function printMultiplicationTable(num) {
-  for (let i = 1; i <= 10; i++) {
-    if (i === 5) {
-      continue;
-    }
+//ამოცანა 3: მარაგში არსებული პროდუქტების ჯამური ფასი (reduce)
+const sum = products.reduce(
+  (acc, product) => (product.inStock ? acc + product.price : acc),
+  0
+);
 
-    console.log(`${num} x ${i} = ${num * i}`);
-  }
-}
+console.log(sum);
 
-printMultiplicationTable(6);
+//ამოცანა 4: დალაგება ფასის კლებადობით საწყისი მასივის შეუცვლელად (sort)
+const sortedArr = [...products].sort((a, b) => b.price - a.price);
+console.log(sortedArr);
 
-//ამოცანა 6: პაროლის შემოწმების სიმულაცია (while ციკლი)
-function checkAttempts(passwords, correctPassword) {
-  let index = 0;
-  let isCorrect = false;
+//ამოცანა 5: თითოეული კატეგორიის პროდუქტების რაოდენობა (reduce)
+const categoryQuantity = products.reduce((acc, product) => {
+  acc[product.category] = (acc[product.category] || 0) + 1;
+  return acc;
+}, {});
+console.log(categoryQuantity);
 
-  while (index < passwords.length) {
-    if (passwords[index] === correctPassword) {
-      isCorrect = true;
-      break;
-    }
-    index++;
-  }
-  return isCorrect ? "წვდომა დაშვებულია!" : "ანგარიში დაბლოკილია!";
-}
+//ამოცანა 6: კომპლექსური ჯაჭვი — ელექტრონიკის პროდუქტების სია ფასის ზრდადობით (filter + sort + map)
+const result = products
+  .filter((el) => el.category === "electronics")
+  .sort((a, b) => a.price - b.price)
+  .map((p) => p.name);
 
-console.log(checkAttempts(["abcd", "4444", "thnlk"], "thnjlk"));
+console.log(result);
